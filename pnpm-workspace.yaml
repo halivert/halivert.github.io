@@ -1,2 +1,6 @@
-onlyBuiltDependencies:
-  - sharp
+allowBuilds:
+  sharp: true
+
+overrides:
+  mdast-util-to-hast: ^13.2.1
+  css-what: ^8.1.0
