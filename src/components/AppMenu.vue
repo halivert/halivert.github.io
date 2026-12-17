@@ -36,7 +36,7 @@ function itemIsActive(href: string, exact?: boolean) {
       <ul class="flex flex-col flex-nowrap px-2 gap-1 mt-1">
         <li>
           <a
-            class="inline-flex lg:flex items-center justify-center aspect-square max-h-28 mx-auto min-h-0 rounded-full px-3 py-2"
+            class="inline-flex lg:flex items-center justify-center aspect-square max-h-28 mx-auto min-h-0 rounded-full px-3 py-2 hover:bg-background-400/50 dark:hover:bg-background-900/50 focus-visible:bg-background-400/50 dark:focus-visible:bg-background-900/50 focus-visible:outline-none"
             :class="{
               'bg-background-400/50 dark:bg-background-900/50': itemIsActive(
                 '/',
@@ -55,7 +55,7 @@ function itemIsActive(href: string, exact?: boolean) {
       >
         <li v-for="(link, href) in links" :key="href">
           <a
-            class="block px-3 py-2 lg:px-6 lg:py-4 rounded-full"
+            class="block px-3 py-2 lg:px-6 lg:py-4 rounded-full hover:bg-background-400/50 dark:hover:bg-background-900/50 focus-visible:bg-background-400/50 dark:focus-visible:bg-background-900/50 focus-visible:outline-none"
             :class="{
               'bg-background-400/50 dark:bg-background-900/50': itemIsActive(
                 link.match ?? href,
@@ -91,7 +91,7 @@ function itemIsActive(href: string, exact?: boolean) {
         <li v-for="(label, lang) in displayLanguages" :key="lang">
           <a
             :href="lang === defaultLang ? '/' : `/${lang}/`"
-            class="block px-3 py-2 rounded-full"
+            class="block px-3 py-2 rounded-full hover:bg-background-400/50 dark:hover:bg-background-900/50 focus-visible:bg-background-400/50 dark:focus-visible:bg-background-900/50 focus-visible:outline-none"
           >
             {{ label }}
           </a>
