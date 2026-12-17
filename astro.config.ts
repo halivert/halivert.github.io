@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap"
 
 // https://astro.build/config
 export default defineConfig({
+	compressHTML: true,
 	site: import.meta.env.PROD ? "https://halivert.dev" : undefined,
 	i18n: { locales: ["es-419", "en"], defaultLocale: "es-419" },
 
