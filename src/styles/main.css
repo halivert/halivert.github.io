@@ -163,7 +163,7 @@
     h4,
     h5,
     h6 {
-      @apply mt-4 mb-2 font-title;
+      @apply mt-4 mb-2 font-title text-balance;
     }
 
     table {
