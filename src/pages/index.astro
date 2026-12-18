@@ -29,22 +29,26 @@ const techStack = {
 
 <HtmlLayout showLangButtons hideFooter>
 	<main class="max-w-prose mx-auto relative py-4 px-12" style="grid-area: main">
-		<div class="flex flex-col items-center justify-center text-center gap-4">
-			<h1 class="text-5xl font-semibold font-title">
+		<div
+			class="h-card flex flex-col items-center justify-center text-center gap-4"
+		>
+			<a class="u-url u-uid" href={new URL("/", Astro.url).href} hidden></a>
+
+			<h1 class="p-name text-5xl font-semibold font-title">
 				{halivert?.firstName}
 				{halivert?.lastName}
 			</h1>
 
 			<img
 				src={`https://gravatar.com/avatar/${md5}?s=300&d=identicon`}
-				class="rounded-full aspect-square h-56"
+				class="u-photo rounded-full aspect-square h-56"
 				loading="lazy"
 				alt={t("profile.image.alt", [halivert?.username ?? ""])}
 				oncontextmenu="vibrate([150, 30, 150]);"
 			/>
 
 			<div class="space-y-4">
-				<p>
+				<p class="p-note">
 					{t("Construyo aplicaciones web que funcionan en producción")}:
 					<br />
 					Laravel, Vue 3, React, TypeScript
