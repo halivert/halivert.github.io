@@ -33,6 +33,10 @@ const techStack = {
 			class="h-card flex flex-col items-center justify-center text-center gap-4"
 		>
 			<a class="u-url u-uid" href={new URL("/", Astro.url).href} hidden></a>
+			<a
+				class="u-featured"
+				href={new URL("/img/halivert-header.jpg", Astro.url).href}
+				hidden></a>
 
 			<h1 class="p-name text-5xl font-semibold font-title">
 				{halivert?.firstName}
