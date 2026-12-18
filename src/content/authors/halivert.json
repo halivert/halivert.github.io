@@ -20,6 +20,11 @@
       "icon": "fab fa-github"
     },
     {
+      "url": "https://noc.social/@halivert",
+      "type": "mastodon",
+      "icon": "fab fa-mastodon"
+    },
+    {
       "url": "https://gitlab.com/halivert",
       "type": "gitlab",
       "icon": "fab fa-gitlab"
