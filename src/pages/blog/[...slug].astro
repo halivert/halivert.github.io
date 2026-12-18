@@ -65,7 +65,7 @@ function getTagClass(tag: string): string {
     <meta property="og:description" content={excerpt} />
     <link rel="canonical" href={post.data.canonicalUrl || Astro.url} />
     <meta property="og:url" content={Astro.url} />
-    <meta property="og:sitename" content="Halivert" />
+    <meta property="og:site_name" content="Halivert" />
     <meta property="og:type" content="article" />
     <meta
       property="article:published_time"
@@ -103,15 +103,25 @@ function getTagClass(tag: string): string {
     <div class="flex flex-nowrap px-4 py-2 lg:py-4 lg:px-12">
       <div class="flex-1 basis-1/12 hidden lg:block"></div>
       <div class="flex-1 basis-11/12 min-w-0">
-        <div class="max-w-prose space-y-4">
+        <article class="h-entry max-w-prose space-y-4">
+          <a class="u-url" href={Astro.url.href} hidden></a>
+          <a class="u-bridgy-fed" href="https://fed.brid.gy/" hidden="from-humans"
+          ></a>
+
           <div class="max-w-full flex gap-3 items-center flex-wrap">
             <header class="flex-1 shrink-0 basis-3/4">
-              <h1 class="text-4xl mb-6 font-title font-semibold">
+              <h1 class="p-name text-4xl mb-6 font-title font-semibold">
                 {post.data.title}
               </h1>
               <small>
                 <i>{t("por")}</i>
-                <a>{author?.data.firstName}</a> -
+                <a class="p-author h-card" href={new URL("/", Astro.url).href}
+                  >{author?.data.firstName}</a
+                > -
+                <time
+                  class="dt-published"
+                  datetime={post.data.date.toISOString()}
+                  hidden></time>
 
                 {
                   post.data.lastModification && (
@@ -162,7 +172,7 @@ function getTagClass(tag: string): string {
             </div>
           </div>
           <hr />
-          <section id="content" class="content text-balance">
+          <section id="content" class="e-content content text-balance">
             <Content />
           </section>
 
@@ -183,7 +193,7 @@ function getTagClass(tag: string): string {
           <!-- 		</a> -->
           <!-- 	</p> -->
           <!-- </div> -->
-        </div>
+        </article>
       </div>
     </div>
   </main>

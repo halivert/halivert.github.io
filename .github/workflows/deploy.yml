@@ -31,3 +31,24 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  notify-bridgy-fed:
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Send webmentions for new posts to Bridgy Fed
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "No previous commit to compare against."
+            exit 0
+          fi
+          git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- src/content/blog \
+            | xargs -r node scripts/notify-bridgy-fed.mjs
